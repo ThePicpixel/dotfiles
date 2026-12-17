@@ -1,6 +1,6 @@
 [user]
 	email = hpichon6@gmail.com
 	name = Hugo PICHON
-	signingkey = 44AF30DEE395C5601443DB823B36BE0C5B97F093
-[commit]
-	gpgsign = true
+#	signingkey = 44AF30DEE395C5601443DB823B36BE0C5B97F093
+#[commit]
+#	gpgsign = true
