@@ -1,0 +1,135 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 30,
+  "spacing": 4,
+  "margin-top": 6,
+  "margin-left": 8,
+  "margin-right": 8,
+  "modules-left": [
+    "sway/workspaces",
+    "sway/mode",
+    "sway/scratchpad"
+  ],
+  "modules-center": [
+    "clock"
+  ],
+  "modules-right": [
+    "custom/vpn",
+    "network",
+    "pulseaudio",
+    "backlight",
+    "cpu",
+    "memory",
+    "disk",
+    "battery",
+    "tray"
+  ],
+  "sway/workspaces": {
+    "disable-scroll": true,
+    "all-outputs": false
+  },
+  "sway/mode": {
+    "format": "{}"
+  },
+  "sway/scratchpad": {
+    "format": "  {count}",
+    "show-empty": false,
+    "tooltip": true
+  },
+  "clock": {
+    "format": "  {:%a %d %b  %H:%M}",
+    "tooltip-format": "<span font_family='Ubuntu Mono' size='16pt'>{calendar}</span>",
+    "calendar": {
+      "mode": "month",
+      "weeks-pos": "left",
+      "mode-mon-col": 3,
+      "format": {
+        "months": "<span color='#ECEFF4'><b>{}</b></span>",
+        "weeks": "<span color='#5E81AC'>W{}</span>",
+        "weekdays": "<span color='#81A1C1'><b>{}</b></span>",
+        "today": "<span color='#EBCB8B'><b><u>{}</u></b></span>"
+      }
+    },
+    "actions": {
+      "on-scroll-up": "shift_up",
+      "on-scroll-down": "shift_down",
+      "on-click-right": "mode"
+    }
+  },
+  "custom/vpn": {
+    "exec": "~/.config/waybar/scripts/vpn.sh",
+    "return-type": "json",
+    "interval": 5,
+    "signal": 8,
+    "on-click": "~/.config/waybar/scripts/vpn.sh toggle",
+    "on-click-right": "nm-connection-editor"
+  },
+  "network": {
+    "format-wifi": "  {essid}",
+    "format-ethernet": "  {ipaddr}",
+    "format-disconnected": "  offline",
+    "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ipaddr}/{cidr} on {ifname}",
+    "tooltip-format-ethernet": "{ipaddr}/{cidr} on {ifname}",
+    "on-click-right": "nm-connection-editor"
+  },
+  "pulseaudio": {
+    "format": "{icon}  {volume}%",
+    "format-muted": "  muted",
+    "format-icons": {
+      "default": [
+        "",
+        "",
+        ""
+      ]
+    },
+    "scroll-step": 5,
+    "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+    "on-click-right": "pavucontrol",
+    "tooltip-format": "Volume: {volume}% ({desc})\nClick: mute · Right-click: mixer · Scroll: adjust"
+  },
+  "backlight": {
+    "device": "intel_backlight",
+    "format": "  {percent}%",
+    "on-scroll-up": "brightnessctl -d intel_backlight s 5%+",
+    "on-scroll-down": "brightnessctl -d intel_backlight s 5%-",
+    "tooltip-format": "Screen brightness: {percent}%\nScroll to adjust"
+  },
+  "cpu": {
+    "format": "  CPU {usage}%",
+    "interval": 5,
+    "tooltip": true
+  },
+  "memory": {
+    "format": "  RAM {percentage}%",
+    "interval": 10,
+    "tooltip-format": "Memory: {used:0.1f} / {total:0.1f} GiB used"
+  },
+  "disk": {
+    "path": "/home",
+    "format": "  {free}",
+    "interval": 60,
+    "tooltip-format": "Free space on {path}: {free}\n{used} used of {total} ({percentage_used}%)"
+  },
+  "battery": {
+    "states": {
+      "warning": 25,
+      "critical": 11
+    },
+    "format": "{icon}  {capacity}%",
+    "format-charging": "  {capacity}%",
+    "format-plugged": "  {capacity}%",
+    "format-icons": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "tooltip-format": "Battery: {capacity}%\n{timeTo}"
+  },
+  "tray": {
+    "icon-size": 16,
+    "spacing": 10
+  }
+}

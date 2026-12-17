@@ -18,7 +18,7 @@ upgrade
 log "Installing wayland graphical environment"
 install\
     rofi thunar sway brightnessctl swaylock lxsession lxappearance\
-    alacritty i3status greetd greetd-branding-upstream tuigreet
+    alacritty waybar greetd greetd-branding-upstream tuigreet
 
 log "Installing development tools"
 install\
@@ -55,7 +55,7 @@ install pulseaudio
 
 log "Installing fonts"
 install -t pattern fonts
-install ubuntu-fonts
+install ubuntu-fonts fontawesome-fonts
 
 log "Setting up powertop"
 sudo systemctl enable powertop
@@ -86,7 +86,7 @@ rm -rf papirus-folders
 
 mkdir -p ~/.config
 ln -s ~/Documents/dotfiles/alacritty ~/.config
-ln -s ~/Documents/dotfiles/i3status ~/.config
+ln -s ~/Documents/dotfiles/waybar ~/.config
 ln -s ~/Documents/dotfiles/rofi ~/.config
 ln -s ~/Documents/dotfiles/sway ~/.config
 ln -s ~/Documents/dotfiles/git/.gitconfig ~/.gitconfig
