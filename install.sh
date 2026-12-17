@@ -43,7 +43,6 @@ flatpak install -y --noninteractive --user flathub com.visualstudio.code
 flatpak install -y --noninteractive --user flathub com.bitwarden.desktop
 flatpak install -y --noninteractive --user flathub app.zen_browser.zen
 
-ln -s ~/.local/share/flatpak/exports/share/applications ~/.local/share/applications
 
 log "Installing video codecs"
 install opi
