@@ -59,14 +59,15 @@ tooltip label { color: @fg; font-size: 14px; }
 
 /* Pills on the right / center */
 #clock, #custom-vpn, #network, #pulseaudio, #backlight,
-#cpu, #memory, #disk, #battery, #tray {
+#cpu, #memory, #disk, #battery, #tray, #custom-power {
     margin: 4px 0;
     padding: 0 12px;
     border-radius: 8px;
     background: @bg1;
     color: @fg;
 }
-#tray { margin-right: 6px; }
+#custom-power { margin-right: 6px; color: @red; }
+#custom-power:hover { background: @red; color: @fg; }
 
 #clock { color: @frost; font-weight: 700; }
 
