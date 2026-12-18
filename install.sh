@@ -52,6 +52,10 @@ log "Installing audio"
 install pavucontrol
 install pulseaudio
 
+log "Installing bluetooth"
+install bluez blueman libnotify-tools
+sudo systemctl enable --now bluetooth
+
 log "Installing fonts"
 install -t pattern fonts
 install ubuntu-fonts fontawesome-fonts

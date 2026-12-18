@@ -103,9 +103,11 @@ bindcode $mod+Shift+19 move container to workspace 10
 ###
 # Sound configuration
 ################################################################################
-bindsym XF86AudioMute exec "pactl set-sink-mute 57 toggle"
-bindsym XF86AudioRaiseVolume exec "pactl set-sink-volume 57 +5%"
-bindsym XF86AudioLowerVolume exec "pactl set-sink-volume 57 -5%"
+bindsym XF86AudioMute exec "pactl set-sink-mute @DEFAULT_SINK@ toggle"
+bindsym XF86AudioRaiseVolume exec "pactl set-sink-volume @DEFAULT_SINK@ +5%"
+bindsym XF86AudioLowerVolume exec "pactl set-sink-volume @DEFAULT_SINK@ -5%"
+bindsym $mod+b exec ~/.config/waybar/scripts/bluetooth-menu.sh
+bindsym $mod+Shift+b exec ~/.config/waybar/scripts/bt-audio-share.sh toggle
 #bindsym XF86AudioMute exec "amixer set Master toggle"
 #bindsym XF86AudioRaiseVolume exec "amixer set Master -q 5%+"
 #bindsym XF86AudioLowerVolume exec "amixer set Master -q 5%-"
@@ -149,3 +151,5 @@ output "*" bg "/home/thepicpixel/Pictures/wallpaper.png" fill
 ################################################################################
 exec --no-startup-id albert
 exec lxpolkit
+# Bluetooth pairing agent + tray icon
+exec blueman-applet

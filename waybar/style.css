@@ -58,7 +58,7 @@ tooltip label { color: @fg; font-size: 14px; }
 #scratchpad { background: @bg2; color: @fg; }
 
 /* Pills on the right / center */
-#clock, #custom-vpn, #network, #pulseaudio, #backlight,
+#clock, #custom-vpn, #network, #bluetooth, #pulseaudio, #backlight,
 #cpu, #memory, #disk, #battery, #tray, #custom-power {
     margin: 4px 0;
     padding: 0 12px;
@@ -76,6 +76,8 @@ tooltip label { color: @fg; font-size: 14px; }
 
 #network.disconnected { color: @red; }
 #pulseaudio.muted     { color: @muted; }
+#bluetooth.off, #bluetooth.disabled { color: @muted; }
+#bluetooth.connected { color: @green; }
 
 #battery.charging, #battery.plugged { color: @green; }
 #battery.warning:not(.charging)     { color: @yellow; }

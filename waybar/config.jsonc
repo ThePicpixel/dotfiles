@@ -17,6 +17,7 @@
   "modules-right": [
     "custom/vpn",
     "network",
+    "bluetooth",
     "pulseaudio",
     "backlight",
     "cpu",
@@ -73,6 +74,19 @@
     "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ipaddr}/{cidr} on {ifname}",
     "tooltip-format-ethernet": "{ipaddr}/{cidr} on {ifname}",
     "on-click-right": "nm-connection-editor"
+  },
+  "bluetooth": {
+    "format": "\uf293",
+    "format-off": "\uf293  off",
+    "format-disabled": "\uf293  off",
+    "format-connected": "\uf293  {num_connections}",
+    "tooltip-format": "{controller_alias}: {status}",
+    "tooltip-format-off": "Bluetooth off\nClick: menu",
+    "tooltip-format-connected": "{controller_alias}: {num_connections} connected\n\n{device_enumerate}\n\nClick: menu · Right-click: manager",
+    "tooltip-format-enumerate-connected": "{device_alias}",
+    "tooltip-format-enumerate-connected-battery": "{device_alias}  {device_battery_percentage}%",
+    "on-click": "~/.config/waybar/scripts/bluetooth-menu.sh",
+    "on-click-right": "blueman-manager"
   },
   "pulseaudio": {
     "format": "{icon}  {volume}%",
