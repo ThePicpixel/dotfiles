@@ -153,6 +153,11 @@ exec --no-startup-id albert
 exec lxpolkit
 # Bluetooth pairing agent + tray icon
 exec blueman-applet
+# Dim, lock, screen off, suspend on battery (see scripts/idle.sh)
+exec ~/.config/sway/scripts/idle.sh
+# Don't go idle while a fullscreen window (video, presentation) is up
+for_window [app_id=".*"] inhibit_idle fullscreen
+for_window [class=".*"] inhibit_idle fullscreen
 
 # Tell systemd/D-Bus-started programs where the display is (gnome-keyring's
 # password dialog, portals). Desktop environments do this at login; sway doesn't.

@@ -63,9 +63,6 @@ log "Installing fonts"
 install -t pattern fonts
 install ubuntu-fonts fontawesome-fonts
 
-log "Setting up powertop"
-sudo systemctl enable powertop
-sudo systemctl start powertop
 
 log "Setting up dotfiles"
 mkdir ~/Documents
@@ -117,6 +114,9 @@ if systemctl is-enabled display-manager.service >/dev/null 2>&1; then
 fi
 
 sudo systemctl enable greetd
+
+log "Setting up battery tuning (TLP, deep sleep)"
+~/Documents/dotfiles/power/setup.sh
 
 log "Configure subuids and subgid to support rootless podman"
 myuser=$USER
