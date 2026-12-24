@@ -19,4 +19,7 @@ sudo install -Dm644 "$DIR/tlp.conf" /etc/tlp.d/90-dotfiles.conf
 sudo install -Dm644 "$DIR/sleep.conf" /etc/systemd/sleep.conf.d/90-dotfiles.conf
 
 sudo systemctl enable --now tlp.service
+# tlp-pd answers on the power-profiles-daemon D-Bus API, so profile
+# switchers (tlpctl, waybar's power-profiles-daemon module) keep working.
+sudo systemctl enable --now tlp-pd.service
 sudo tlp start
