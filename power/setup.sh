@@ -3,14 +3,15 @@
 set -e
 DIR="$(cd "$(dirname "$0")" && pwd)"
 
-sudo zypper -n in -y tlp
+# tuned (pulled in by the enhanced_base pattern) conflicts with tlp at the
+# package level: remove it, and lock it so a dup doesn't bring it back.
+if rpm -q tuned >/dev/null 2>&1; then
+    sudo systemctl disable --now tuned.service 2>/dev/null || true
+    sudo zypper -n rm -y tuned tuned-bash-completion tuned-zsh-completion
+fi
+sudo zypper -n al tuned power-profiles-daemon
 
-# TLP replaces these; running them side by side makes them fight.
-for svc in tuned power-profiles-daemon; do
-    if systemctl list-unit-files "$svc.service" >/dev/null 2>&1; then
-        sudo systemctl disable --now "$svc.service" 2>/dev/null || true
-    fi
-done
+sudo zypper -n in -y tlp
 # TLP handles radio state itself (per TLP docs).
 sudo systemctl mask systemd-rfkill.service systemd-rfkill.socket
 
