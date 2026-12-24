@@ -59,7 +59,7 @@ tooltip label { color: @fg; font-size: 14px; }
 
 /* Pills on the right / center */
 #clock, #custom-vpn, #network, #bluetooth, #pulseaudio, #backlight,
-#cpu, #memory, #disk, #battery, #tray, #custom-power {
+#cpu, #memory, #disk, #power-profiles-daemon, #battery, #tray, #custom-power {
     margin: 4px 0;
     padding: 0 12px;
     border-radius: 8px;
@@ -78,6 +78,10 @@ tooltip label { color: @fg; font-size: 14px; }
 #pulseaudio.muted     { color: @muted; }
 #bluetooth.off, #bluetooth.disabled { color: @muted; }
 #bluetooth.connected { color: @green; }
+
+#power-profiles-daemon.performance { color: @orange; }
+#power-profiles-daemon.balanced    { color: @frost; }
+#power-profiles-daemon.power-saver { color: @green; }
 
 #battery.charging, #battery.plugged { color: @green; }
 #battery.warning:not(.charging)     { color: @yellow; }

@@ -23,6 +23,7 @@
     "cpu",
     "memory",
     "disk",
+    "power-profiles-daemon",
     "battery",
     "tray",
     "custom/power"
@@ -125,6 +126,17 @@
     "format": "  {free}",
     "interval": 60,
     "tooltip-format": "Free space on {path}: {free}\n{used} used of {total} ({percentage_used}%)"
+  },
+  "power-profiles-daemon": {
+    "format": "{icon}",
+    "format-icons": {
+      "performance": "\uf625",
+      "balanced": "\uf24e",
+      "power-saver": "\uf06c",
+      "default": "\uf24e"
+    },
+    "tooltip-format": "Power profile: {profile}\nDriver: {driver}\nClick: next profile",
+    "tooltip": true
   },
   "battery": {
     "states": {
