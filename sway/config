@@ -153,3 +153,7 @@ exec --no-startup-id albert
 exec lxpolkit
 # Bluetooth pairing agent + tray icon
 exec blueman-applet
+
+# Tell systemd/D-Bus-started programs where the display is (gnome-keyring's
+# password dialog, portals). Desktop environments do this at login; sway doesn't.
+exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY XDG_SESSION_TYPE SWAYSOCK XDG_CURRENT_DESKTOP=sway

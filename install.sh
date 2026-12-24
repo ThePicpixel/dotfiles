@@ -56,6 +56,9 @@ log "Installing bluetooth"
 install bluez blueman libnotify-tools
 sudo systemctl enable --now bluetooth
 
+log "Installing keyring (secret storage for apps, unlock prompt via sway)"
+install gnome-keyring
+
 log "Installing fonts"
 install -t pattern fonts
 install ubuntu-fonts fontawesome-fonts
